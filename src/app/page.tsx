@@ -1,2 +1,2 @@
-import Dashboard from '@/components/dashboard';
-export default function Home(){return <Dashboard/>}
+import Account from '@/components/account';
+export default function Home(){return <Account/>}
