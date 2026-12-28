@@ -1,0 +1,3 @@
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values ('product-photos','product-photos',true,5242880,array['image/jpeg','image/png','image/webp']);
+create policy product_photo_owner_insert on storage.objects for insert to authenticated with check(bucket_id='product-photos' and exists(select 1 from public.stores s where s.id::text=(storage.foldername(name))[1] and s.owner_id=(select auth.uid())));
+create policy product_photo_owner_select on storage.objects for select to authenticated using(bucket_id='product-photos' and exists(select 1 from public.stores s where s.id::text=(storage.foldername(name))[1] and s.owner_id=(select auth.uid())));
