@@ -1,4 +1,4 @@
-export type Choice={groupId:string;ingredientId:string;name:string;price_cents:number;portion_ml:number|null;color:string|null};
+export type Choice={visualType?:'syrup'|'layer';groupId:string;ingredientId:string;name:string;price_cents:number;portion_ml:number|null;color:string|null};
 export type Group={id:string;name:string;min_choices:number;max_choices:number;free_choices:number;auto_fill?:boolean;minimum_base_ml?:number};
 export function evaluateSelection(base:number,capacity:number|null,groups:Group[],choices:Choice[]){
  const errors:string[]=[];let total=base,volume=0;const counts=new Map<string,number>();
