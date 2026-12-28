@@ -1,2 +1,2 @@
-import CupBuilder from '@/components/cup-builder';
-export default function Home(){return <CupBuilder/>}
+import Dashboard from '@/components/dashboard';
+export default function Home(){return <Dashboard/>}
