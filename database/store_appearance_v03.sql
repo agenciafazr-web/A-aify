@@ -1,0 +1,2 @@
+alter table public.stores add column logo_url text, add column banner_url text, add column brand_color text not null default '#692a80' check(brand_color ~ '^#[0-9a-fA-F]{6}$'), add column tagline text not null default 'Seu favorito, do seu jeito.', add column business_hours text, add column delivery_info text;
+grant select(logo_url,banner_url,brand_color,tagline,business_hours,delivery_info) on public.stores to anon;
