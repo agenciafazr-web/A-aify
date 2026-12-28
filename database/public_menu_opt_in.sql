@@ -1,0 +1,10 @@
+alter table public.stores add column menu_published boolean not null default false;
+revoke all on public.stores,public.products,public.categories,public.ingredients from anon;
+grant select(id,name,slug,menu_published) on public.stores to anon;
+grant select(id,store_id,name,description,price_cents,capacity_ml,category_id,active) on public.products to anon;
+grant select(id,store_id,name,position,active) on public.categories to anon;
+grant select(id,store_id,name,price_cents,portion_ml,color,active) on public.ingredients to anon;
+create policy public_menu_store on public.stores for select to anon using(menu_published);
+create policy public_menu_products on public.products for select to anon using(active and exists(select 1 from public.stores s where s.id=store_id and s.menu_published));
+create policy public_menu_categories on public.categories for select to anon using(active and exists(select 1 from public.stores s where s.id=store_id and s.menu_published));
+create policy public_menu_ingredients on public.ingredients for select to anon using(active and exists(select 1 from public.stores s where s.id=store_id and s.menu_published));
